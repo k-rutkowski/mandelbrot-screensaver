@@ -1,0 +1,40 @@
+[package]
+name = "mandelbrot-screensaver"
+version = "1.0.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[features]
+default = ["gpu-deep-zoom"]
+cpu-deep-zoom-prototype = ["dep:astro-float"]
+gpu-deep-zoom = ["gpu-deep-zoom-prototype"]
+gpu-deep-zoom-prototype = ["cpu-deep-zoom-prototype", "dep:naga", "wgpu/spirv"]
+
+[dependencies]
+astro-float = { version = "0.9.6", default-features = false, features = ["std"], optional = true }
+anyhow = "1"
+bytemuck = { version = "1.25", features = ["derive"] }
+futures-executor = "0.3"
+fs2 = "0.4"
+naga = { version = "31.0.1", default-features = false, features = ["glsl-in", "spv-out", "wgsl-in"], optional = true }
+raw-window-handle = "0.6.2"
+serde = { version = "1", features = ["derive"] }
+signal-hook = "0.4"
+smithay-client-toolkit = "0.21.1"
+toml = "0.8"
+wayland-client = { version = "0.31", features = ["system"] }
+wgpu = { version = "31.0.1", default-features = false, features = ["std", "vulkan", "wgsl"] }
+
+[[bench]]
+name = "render"
+harness = false
+
+[[example]]
+name = "gpu_deep_zoom_probe"
+required-features = ["gpu-deep-zoom-prototype"]
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true

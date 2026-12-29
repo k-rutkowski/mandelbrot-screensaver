@@ -1,0 +1,42 @@
+# Copy this file to:
+# ${XDG_CONFIG_HOME:-$HOME/.config}/mandelbrot-screensaver/config.toml
+# or select another file with --config PATH.
+# A user-level `make install` copies it there if no config exists. System or staged
+# installs create the default file on first launch instead.
+#
+# Command-line options override these values. Omitted values use built-in defaults.
+
+palette = "deep-blue"
+renderer = "auto"
+preset = "smooth"
+quality = 100
+# renderer = "deep-gpu" selects deep traversal; cpu/gpu are shallow-only.
+# Deep-gpu caps its internal resolution at the smooth quality-25 equivalent
+# and retains 32 iterations per zoom octave, matching shallow mode.
+# renderer = "deep-gpu-fast" runs deep traversal with the experimental
+# scaled-f32 inner loop (full FP32 throughput, lower precision, no
+# SHADER_F64 requirement). Default renderer "auto" never selects deep.
+fxaa = false
+show_fps = false
+route_speed = 1.0
+color_speed = 0.0
+fps_limit = 60
+start = [-0.5, 0.0, 1.0]
+
+# Set a fixed seed to replay the same waypoint route.
+# seed = 42
+
+[film_grain]
+enabled = false
+intensity = 25
+size = 1
+color = 20
+
+[crt]
+enabled = false
+scanlines = 35
+vignette = 20
+
+[screen_distortion]
+enabled = false
+strength = 35
